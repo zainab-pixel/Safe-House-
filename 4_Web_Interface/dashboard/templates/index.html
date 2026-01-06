@@ -1,0 +1,562 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-color-theme="green">
+<head>
+    <meta charset="UTF-8" />
+    <title>SafeHouse – Web Interface (Corrected, Single-Theme)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/app.js' %}"></script>
+    <img src="{% static 'img/logo.jpeg' %}" alt="Plan">
+    
+
+  <!-- Police 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"> -->
+
+  <!-- CSS externe -->
+  <!--<link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="./style.css">-->
+
+
+</head>
+<body>
+ <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <section class="auth-wrapper" id="auth-wrapper" aria-label="Login">
+        <div class="auth-header">
+            <div class="auth-logo">
+              <img src="static/img/logo.jpeg" alt="Home" style="width:80px;height:80px;">
+            <h2 class="auth-title">SafeHouse</h2></div>
+            <p class="auth-subtitle">Log in to access your secure dashboard.</p>
+            <div class="auth-badge">
+                <span class="auth-badge-dot"></span>
+                Desktop &amp; Mobile Compatible
+            </div>
+        </div>
+
+        <form class="auth-form" id="auth-form" autocomplete="on">
+            <div class="auth-field">
+                <label class="auth-label" for="auth-email">Email Address</label>
+                <input class="auth-input" id="auth-email" type="email" placeholder="ex. user@safehouse.com" required
+                    inputmode="email" />
+            </div>
+
+            <div class="auth-field">
+                <label class="auth-label" for="auth-password">Password</label>
+                <input class="auth-input" id="auth-password" type="password" placeholder="••••••••" required />
+                <button class="eye-btn" type="button" aria-label="Show/Hide Password" id="toggle-pwd">👁</button>
+            </div>
+
+            <div class="auth-footer-row">
+                <label class="auth-remember" for="remember-input">
+                    <span class="auth-checkbox" id="remember-box">✔</span>
+                    <input id="remember-input" type="checkbox" hidden aria-hidden="true" />
+                    <span>Remember Me</span>
+                </label>
+                <span class="auth-link" id="forgot-link">Forgot Password?</span>
+            </div>
+
+            <button class="auth-button" type="submit">
+                Log In <span>➡️</span>
+            </button>
+
+            <p class="auth-error" id="auth-error">Incorrect credentials. Please try again.</p>
+
+            <p class="auth-hint">
+                For demo, use:
+                <strong>Email:</strong> <code>user@home.com</code> &nbsp; | &nbsp;
+                <strong>Password:</strong> <code>secret123</code>
+            </p>
+        </form>
+    </section>
+
+    <div class="app" id="app" role="application" aria-label="SafeHouse Dashboard">
+        <div class="app-shell">
+            <div class="main">
+                <div class="topbar">
+                    <div class="custom-header-title">
+                      <img src="maison.png" alt="Home" style="width:80px;height:80px;margin-right:10px;">
+                          SAFEHOUSE – PROTECTED HOME
+                    </div>
+                    <div class="top-right">
+                        <button class="btn emergency" id="sos-btn" title="Emergency SOS">🚨 SOS</button>
+                        <button class="btn secondary" id="user-btn" title="User Profile">👤 User</button>
+                        <button class="btn" id="settings-btn" title="Settings">⚙️ Settings</button>
+                        <button class="btn" id="logout-btn" title="Logout">🔒 Logout</button>
+                    </div>
+                </div>
+
+                <main>
+                    <div class="house-column">
+                        <section class="greeting-card" aria-label="House Summary">
+                            <h1 class="greeting-title" id="welcome-title">Welcome Back, User!</h1>
+                            <div class="greeting-sub">
+                                Monitor and control your home in real-time, wherever you are, with SafeHouse.
+                            </div>
+                            <div class="greeting-row">
+                                <div class="greeting-badge">
+                                    <span class="dot"></span> Online
+                                </div>
+                                <div class="greeting-badge" id="first-login-badge" style="display: none;">
+                                    <span style="background: var(--accent-yellow)"></span> First Login - Change Password Required
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="house-card" aria-hidden="true">
+                            <div class="house-illustration">
+                                <div class="floor-plan">
+                                    <div class="wall-vertical"></div>
+                                    <div class="wall-horizontal-top"></div>
+                                    <div class="wall-horizontal-bottom"></div>
+                                    <div class="doorway"></div>
+
+                                    <span class="room-label a">Living Room</span>
+                                    <span class="room-label b">Kitchen</span>
+                                    <span class="room-label c">Bedroom</span>
+                                    <span class="room-label d">Bathroom</span>
+
+                                </div>
+                            </div>
+                            <div class="house-caption">
+                                <div class="house-caption-sub">
+                                    Architectural Floor Plan View.
+                                </div>
+                            </div>
+                        </section>
+
+                        <nav class="bubbles" aria-label="Module Shortcuts">
+                            <button class="bubble-card" data-target="lights" aria-pressed="true">
+                                <div class="bubble-icon">💡</div>
+                                <div class="bubble-content">
+                                    <span class="bubble-title">Lighting</span>
+                                    <span class="bubble-sub">Living &amp; kitchen on</span>
+                                </div>
+                            </button>
+
+                            <button class="bubble-card" data-target="climate" aria-pressed="false">
+                                <div class="bubble-icon">🌡️</div>
+                                <div class="bubble-content">
+                                    <span class="bubble-title">Climate</span>
+                                    <span class="bubble-sub">21&nbsp;°C Comfort</span>
+                                </div>
+                            </button>
+
+                            <button class="bubble-card" data-target="gas" aria-pressed="false">
+                                <div class="bubble-icon">🔥</div>
+                                <div class="bubble-content">
+                                    <span class="bubble-title">Gas Detection</span>
+                                    <span class="bubble-sub">CO & Methane sensors OK</span>
+                                </div>
+                            </button>
+
+                            <button class="bubble-card" data-target="garage" aria-pressed="false">
+                                <div class="bubble-icon">🚪</div>
+                                <div class="bubble-content">
+                                    <span class="bubble-title">Door</span>
+                                    <span class="bubble-sub">Door closed</span>
+                                </div>
+                            </button>
+
+                            <button class="bubble-card" data-target="movement" aria-pressed="false">
+                                <div class="bubble-icon">👁️</div>
+                                <div class="bubble-content">
+                                    <span class="bubble-title">Movement Detection</span>
+                                    <span class="bubble-sub">3 sensors active</span>
+                                </div>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <aside class="phone-column" aria-label="Smartphone Control">
+                        <div class="phone-shell">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-header">
+                                    <div>
+                                        <div class="phone-title" id="phone-username">SafeHouse • User</div>
+                                        <div class="phone-header-sub">Main Dashboard</div>
+                                    </div>
+                                    <div class="phone-tools">
+                                        <div class="phone-badge">
+                                            <span class="phone-badge-dot"></span>
+                                            Online
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="search" role="search">
+                                    🔎
+                                    <input id="phone-search" type="search" placeholder="Search for a device or option…"
+                                        aria-label="Search" />
+                                </div>
+
+                                <div class="phone-list" id="phone-list"></div>
+
+                                <div class="phone-footer" aria-hidden="true">
+                                    <span class="phone-dot active"></span>
+                                    <span class="phone-dot"></span>
+                                    <span class="phone-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal - CORRIGÉ -->
+    <div class="modal-overlay" id="forgot-password-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="forgot-password-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="forgot-password-title">🔐 Forgot Password</h3>
+                <button class="modal-close-btn" id="forgot-password-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="setting-sub">Enter your email address to recover your password.</p>
+                <form id="forgot-password-form" class="setting-form">
+                    <div class="auth-field">
+                        <label class="auth-label" for="forgot-password-email">Email Address *</label>
+                        <input type="email" class="auth-input" id="forgot-password-email" 
+                            placeholder="user@example.com" required />
+                    </div>
+                    
+                    <button type="submit" class="auth-button" id="forgot-password-submit">
+                        Recover Password
+                    </button>
+                    <p class="auth-error" id="forgot-password-error" style="display: none;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- First Login Change Password Modal -->
+    <div class="modal-overlay" id="first-login-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="first-login-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="first-login-title">👋 Welcome to SafeHouse</h3>
+            </div>
+            <div class="modal-body">
+                <p class="setting-sub">This is your first login. For security reasons, you must change your default password.</p>
+                <form id="first-login-form" class="setting-form">
+                    <input type="password" class="auth-input" id="first-current-password" 
+                        placeholder="Current Password (default: secret123)" required />
+                    <input type="password" class="auth-input" id="first-new-password" 
+                        placeholder="New Password (min. 8 characters)" minlength="8" required />
+                    <input type="password" class="auth-input" id="first-confirm-password" 
+                        placeholder="Confirm New Password" minlength="8" required />
+                    
+                    <button type="submit" class="auth-button">
+                        Change Password & Continue
+                    </button>
+                    <p class="auth-error" id="first-login-error" style="display: none;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Info Modal -->
+    <div class="modal-overlay" id="user-info-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="user-info-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="user-info-title">👤 User Information</h3>
+                <button class="modal-close-btn" id="user-info-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-info-grid">
+                    <div class="user-info-item">
+                        <div class="user-info-label">Full Name</div>
+                        <div class="user-info-value" id="user-full-name">John Doe</div>
+                    </div>
+                    <div class="user-info-item">
+                        <div class="user-info-label">Email Address</div>
+                        <div class="user-info-value" id="user-email">user@home.com</div>
+                    </div>
+                    <div class="user-info-item">
+                        <div class="user-info-label">Account Created</div>
+                        <div class="user-info-value" id="user-created">2024-01-15 10:30:00</div>
+                    </div>
+                    <div class="user-info-item">
+                        <div class="user-info-label">Last Login</div>
+                        <div class="user-info-value" id="user-last-login">2024-03-20 14:45:00</div>
+                    </div>
+                    <div class="user-info-item">
+                        <div class="user-info-label">User Role</div>
+                        <div class="user-info-value" id="user-role">Admin</div>
+                    </div>
+                    <div class="user-info-item">
+                        <div class="user-info-label">Account Status</div>
+                        <div class="user-info-value" id="user-status">Active</div>
+                    </div>
+                </div>
+                
+                <div class="user-actions">
+                    <button class="auth-button" id="create-user-btn">
+                        ＋ Create New User
+                    </button>
+                    <button class="btn secondary" id="manage-users-btn">
+                        👥 Manage Users
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Users Modal -->
+    <div class="modal-overlay" id="manage-users-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="manage-users-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="manage-users-title">👥 Manage Users</h3>
+                <button class="modal-close-btn" id="manage-users-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="manage-users-warning">
+                    <strong>⚠️ Note:</strong> View, edit, or delete user accounts. You cannot delete your own account here.
+                </div>
+                
+                <div class="users-list" id="users-list">
+                    <!-- Users will be dynamically added here -->
+                </div>
+                
+                <div class="user-actions">
+                    <button class="auth-button" id="add-user-btn">
+                        ＋ Add New User
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-overlay" id="edit-user-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="edit-user-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="edit-user-title">✏️ Edit User</h3>
+                <button class="modal-close-btn" id="edit-user-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-user-form" class="setting-form">
+                    <input type="hidden" id="edit-user-id">
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="edit-user-name">Full Name *</label>
+                        <input type="text" class="auth-input" id="edit-user-name" 
+                            placeholder="Enter full name" required />
+                    </div>
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="edit-user-email">Email Address *</label>
+                        <input type="email" class="auth-input" id="edit-user-email" 
+                            placeholder="user@example.com" required />
+                    </div>
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="edit-user-role">User Role *</label>
+                        <select class="auth-input" id="edit-user-role">
+                            <option value="regular">Regular User</option>
+                            <option value="admin">Administrator</option>
+                            <option value="viewer">Viewer Only</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h4 class="setting-title">Permissions</h4>
+                        <p class="setting-sub">Admin role automatically gets all permissions</p>
+                        <div class="permissions-grid">
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="view-devices"></span>
+                                <span>View Devices</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="control-devices"></span>
+                                <span>Control Devices</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="view-history"></span>
+                                <span>View History</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="manage-scenes"></span>
+                                <span>Manage Scenes</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="manage-users"></span>
+                                <span>Manage Users</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="system-settings"></span>
+                                <span>System Settings</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-actions" style="margin-top: 20px;">
+                        <button type="submit" class="auth-button">
+                            Save Changes
+                        </button>
+                        <button type="button" class="btn secondary" id="reset-password-btn">
+                            🔑 Reset Password
+                        </button>
+                    </div>
+                    
+                    <p class="auth-error" id="edit-user-error" style="display: none;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create New User Modal - CORRIGÉ -->
+    <div class="modal-overlay" id="create-user-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="create-user-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="create-user-title">＋ Create New User</h3>
+                <button class="modal-close-btn" id="create-user-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-user-form" class="setting-form">
+                    <div class="auth-field">
+                        <label class="auth-label" for="new-user-name">Full Name *</label>
+                        <input type="text" class="auth-input" id="new-user-name" 
+                            placeholder="Enter full name" required />
+                    </div>
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="new-user-email">Email Address *</label>
+                        <input type="email" class="auth-input" id="new-user-email" 
+                            placeholder="user@example.com" required />
+                    </div>
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="new-user-password">Password *</label>
+                        <input type="password" class="auth-input" id="new-user-password" 
+                            placeholder="Enter password (min. 8 characters)" minlength="8" required />
+                    </div>
+                    
+                    <div class="auth-field">
+                        <label class="auth-label" for="new-user-role">User Role *</label>
+                        <select class="auth-input" id="new-user-role">
+                            <option value="regular">Regular User</option>
+                            <option value="admin">Administrator</option>
+                            <option value="viewer">Viewer Only</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h4 class="setting-title">Permissions</h4>
+                        <p class="setting-sub">Admin role automatically gets all permissions</p>
+                        <div class="permissions-grid">
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="view-devices"></span>
+                                <span>View Devices</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="control-devices"></span>
+                                <span>Control Devices</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="view-history"></span>
+                                <span>View History</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="manage-scenes"></span>
+                                <span>Manage Scenes</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="manage-users"></span>
+                                <span>Manage Users</span>
+                            </div>
+                            <div class="permission-item">
+                                <span class="permission-checkbox" data-permission="system-settings"></span>
+                                <span>System Settings</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="auth-button">
+                        Create User Account
+                    </button>
+                    <p class="auth-error" id="create-user-error" style="display: none;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOS Emergency Modal -->
+    <div class="modal-overlay" id="sos-modal">
+        <div class="modal-content sos-modal-content" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+            <div class="modal-header">
+                <h3 class="modal-title sos-title" id="sos-title">🚨 EMERGENCY SOS</h3>
+                <button class="modal-close-btn" id="sos-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="sos-warning">
+                    <strong>⚠️ WARNING:</strong> Only use in case of real emergency. False alarms may result in penalties.
+                </div>
+                
+                <p>Select the emergency service you need:</p>
+                
+                <div class="sos-buttons">
+                    <button class="sos-button ambulance" id="call-ambulance-btn">
+                        🚑 Call Ambulance
+                        <br>
+                        <small>Medical Emergency</small>
+                    </button>
+                    
+                    <button class="sos-button civil-protection" id="call-civil-protection-btn">
+                        🚒 Call Civil Protection
+                        <br>
+                        <small>Fire or Rescue</small>
+                    </button>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 11px; color: var(--text-soft);">
+                    Your location will be automatically shared with emergency services.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal-overlay">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">⚙️ App Settings</h3>
+                <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Settings">✕</button>
+            </div>
+            <div class="modal-body">
+                <section class="setting-section">
+                    <h4 class="setting-title">🔒 Change Password</h4>
+                    <p class="setting-sub">Update your SafeHouse login password.</p>
+                    <form id="change-password-form" class="setting-form">
+                        <input type="password" class="auth-input" id="new-password" placeholder="New Password" required
+                            minlength="6" />
+                        <input type="password" class="auth-input" id="confirm-password" placeholder="Confirm New Password"
+                            required minlength="6" />
+                        <button type="submit" class="auth-button">Update Password</button>
+                        <p class="auth-error" id="password-error" style="display: none;">Passwords do not match or are too
+                            short.</p>
+                    </form>
+                </section>
+
+                <hr class="modal-separator" />
+
+                <section class="setting-section">
+                    <h4 class="setting-title">🌓 Dark Mode</h4>
+                    <p class="setting-sub">Switch between Light, Dark, or Auto theme.</p>
+                    <div class="theme-options" role="tablist" aria-label="Theme Mode Options">
+                        <button class="theme-btn" type="button" data-theme-val="light" aria-pressed="true">Light</button>
+                        <button class="theme-btn" type="button" data-theme-val="dark">Dark</button>
+                        <button class="theme-btn" type="button" data-theme-val="auto">Auto</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+<script src="app.js"></script>
+<!-- JS externe 
+<script src="{% static 'app.js' %}"></script>-->
+</body>
+</html>
